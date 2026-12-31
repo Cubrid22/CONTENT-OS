@@ -1525,6 +1525,8 @@ function homeAttention(tools = '', on = true) {
   return `<section class="card strip ${on ? '' : 'off'}" aria-label="Needs attention"><h2>Needs attention</h2>${on ? `<div class="stripi">${l.slice(0, 2).map(a => `<button type="button" data-open="${a.open.join('|')}" title="${esc(a.text)}"><i class="pip t-${a.tone}"></i><span>${esc(a.text)}</span></button>`).join('') || '<p class="mute">Nothing needs you right now.</p>'}</div>${l.length > 2 ? btn(`${l.length - 2} more`, 'attn', '', 'btn-ghost') : ''}` : '<span class="grow"></span>'}${tools}</section>`;
 }
 function homeToday(evs) {
+  // Posting today owns the automatic publishing rows. Keep manual tasks here.
+  evs = evs.filter(e => e.type !== 'post');
   const mode = ['schedule', 'content'].includes(UI.today) ? UI.today : 'all'; if (mode === 'content') evs = evs.filter(e => e.ws);
   const tk = evs.filter(e => e.type === 'task'), done = tk.filter(e => e.done).length, od = overdueTasks();
   const nowM = new Date(), c = nowM.getHours() * 60 + nowM.getMinutes(), ord = m => m < rollover() * 60 ? m + 1440 : m;
